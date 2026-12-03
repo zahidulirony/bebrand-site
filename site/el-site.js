@@ -546,19 +546,33 @@ function closeMenu(){if(!menu||!menuBtn)return;menu.hidden=true;menuBtn.setAttri
 if(menu&&menuBtn)menuBtn.addEventListener('click',function(){var open=menu.hidden;lastY=window.scrollY;menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');setTop()});
 
 /* One page: links scroll to their section. "#call" opens the booking dialog; any other in-page link closes it first. */
-var callDlg=$('#callDlg');
+/* The booking window. It is a block, not a <dialog> (Elementor has no dialog element), so opening, closing, Escape and keeping
+   the keyboard inside it are done here. */
+var callDlg=$('#callDlg'),callBack=null;
+function callOpen(){return !!callDlg&&callDlg.hasAttribute('open')}
 function openCall(){
-  if(!callDlg||callDlg.open)return;
-  var cf=$('#callForm'),cd=$('#callDone');if(cf&&cd&&cf.hidden){cd.hidden=true;cf.hidden=false}
-  if(callDlg.showModal)callDlg.showModal();else callDlg.setAttribute('open','');
+  if(!callDlg||callOpen())return;
+  var cf=$('#callForm');if(cf&&cf.classList.contains('form-state-success')){cf.classList.remove('form-state-success');cf.classList.add('form-state-default')}
+  callBack=document.activeElement;callDlg.setAttribute('open','');
+  var f=callDlg.querySelector('input:not([tabindex="-1"])');if(f)try{f.focus({preventScroll:true})}catch(x){}
 }
-function closeCall(){if(!callDlg||!callDlg.open)return;if(callDlg.close)callDlg.close();else callDlg.removeAttribute('open')}
+function closeCall(){
+  if(!callOpen())return;callDlg.removeAttribute('open');
+  if(callBack&&callBack.focus)try{callBack.focus({preventScroll:true})}catch(x){}callBack=null;
+}
 if(callDlg){
   var callX=$('#callX');if(callX)callX.addEventListener('click',closeCall);
-  callDlg.addEventListener('click',function(e){
-    if(e.target!==callDlg)return;
-    var r=callDlg.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeCall();
+  /* a click on the dimmed page closes the window and does nothing else */
+  document.addEventListener('click',function(e){if(callOpen()&&!callDlg.contains(e.target)){e.preventDefault();e.stopPropagation();closeCall()}},true);
+  document.addEventListener('keydown',function(e){
+    if(!callOpen())return;
+    if(e.key==='Escape'){e.preventDefault();closeCall();return}
+    if(e.key!=='Tab')return;
+    var f=$$('a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select,textarea:not([tabindex="-1"])',callDlg).filter(function(x){return x.offsetParent!==null});
+    if(!f.length)return;var first=f[0],last=f[f.length-1];
+    if(!callDlg.contains(document.activeElement)){e.preventDefault();first.focus()}
+    else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
   });
 }
 function jump(id,instant){
@@ -580,7 +594,7 @@ document.addEventListener('click',function(e){
   var el=document.getElementById(id);if(!el&&id!=='home')return;
   e.preventDefault();
   var pl=a.getAttribute('data-plan');if(pl!==null&&typeof pickPlan==='function')pickPlan(pl);
-  closeMenu();jump(id);
+  closeMenu();closeCall();jump(id);
 });
 
 /* ---------- How it works: four tabs and one card. A tab (or the arrow keys, Home and End along the row) chooses the step on
@@ -612,6 +626,113 @@ var howIO=null;
   if('IntersectionObserver' in window){proc.classList.add('away');howIO=new IntersectionObserver(function(en){proc.classList.toggle('away',!en[0].isIntersecting)},{rootMargin:'-18% 0px'});howIO.observe(proc)}
 })();
 
+
+/* ---------- Forms ----------
+   The two forms are Elementor's own form element: Elementor keeps each entry (Elementor > Submissions) and sends the email. This
+   part adds what the design has on top: the two steps of the project form with its checks and its saved draft, the day and time
+   to pick for a call, and what shows once a form is sent. */
+/* a choice is a block with the field inside it (it was a <label>): a click anywhere on it ticks the field */
+document.addEventListener('click',function(e){
+  var l=e.target.closest?e.target.closest('.t-label'):null;if(!l||e.target.closest('input,select,textarea,a,button'))return;
+  var i=l.querySelector('input');if(i&&!i.disabled)i.click();
+});
+/* a label whose field got its id from Elementor (a list to choose from) is tied to the field beside it */
+$$('label[for]').forEach(function(l){if(document.getElementById(l.htmlFor))return;var f=l.parentElement&&l.parentElement.querySelector('select,input,textarea');if(f&&f.id)l.htmlFor=f.id});
+/* Elementor marks the form once the entry is saved */
+function formSent(form,fn){
+  if(!form||!window.MutationObserver)return;var was=false;
+  new MutationObserver(function(){var ok=form.classList.contains('form-state-success');if(ok&&!was)fn();was=ok}).observe(form,{attributes:true,attributeFilter:['class']});
+}
+var pickPlan=null;
+(function(){
+  var form=$('#obForm');if(!form)return;form.noValidate=true;
+  var panes=$$('.pane[data-step]',form),rail=$$('#obRail > *'),back=$('#obBack'),nextL=$('#obNextL'),errEl=$('#obErr'),sum=$('#ob-summary');
+  var step=1,KEY='bebrand-onboarding-draft',sentName='',sentBrief='';
+  function nm(el){return el.name.replace(/^ob-/,'')}
+  function fields(fn){[].forEach.call(form.elements,function(el){if(!el.name||el===sum||el.type==='file'||el.type==='submit'||el.type==='button')return;fn(el,nm(el))})}
+  function collect(){var d={};fields(function(el,k){if(el.type==='radio'){if(el.checked)d[k]=el.value}else if(el.type==='checkbox'){d[k]=d[k]||[];if(el.checked)d[k].push(el.value)}else d[k]=el.value.trim()});return d}
+  function restore(d){if(!d)return;fields(function(el,k){if(!(k in d))return;var v=d[k];if(el.type==='radio')el.checked=v===el.value;else if(el.type==='checkbox')el.checked=Array.isArray(v)&&v.indexOf(el.value)>=0;else if(el.tagName==='SELECT'){if([].some.call(el.options,function(o){return o.value===v}))el.value=v}else el.value=v})}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(collect()))}catch(e){}}
+  try{restore(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
+  var planSel=form.elements.plan;
+  pickPlan=function(id){if(planSel&&id&&[].some.call(planSel.options,function(o){return o.value===id})){planSel.value=id;save()}};
+  function showErr(m){if(errEl){errEl.textContent=m;errEl.hidden=false}}
+  function hideErr(){if(errEl)errEl.hidden=true}
+  function go(n,quiet){
+    step=n;hideErr();
+    panes.forEach(function(p){p.hidden=+p.getAttribute('data-step')!==n});
+    rail.forEach(function(li,i){li.classList.toggle('cur',i+1===n);li.classList.toggle('done',i+1<n);var b=li.firstElementChild;if(b){if(i+1===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')}});
+    if(back)back.hidden=n!==2;
+    if(nextL)nextL.textContent=n===2?'Send my brief':'Continue';
+    if(!quiet){var y=form.getBoundingClientRect().top+window.scrollY-96;window.scrollTo(0,Math.max(0,y))}
+  }
+  function check(){
+    var d=collect();
+    if(!d.name)return ['Add your name so we know who to reply to.','#ob-name'];
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email||''))return ['Add a valid email so we can reply.','#ob-email'];
+    if(!d.role)return ['Choose the option that describes you.','input[name="role"]'];
+    if(!d.market)return ['Add the city and state you work in.','#ob-market'];
+    return null;
+  }
+  function briefText(){
+    var d=collect(),plan=planSel&&planSel.selectedIndex>0?planSel.options[planSel.selectedIndex].text:'not sure yet, help me choose';
+    var g=[['About you',[d.name,d.email,d.phone,d.role,d.company,d.market]],
+           ['Your needs',['Website: '+plan,(d.svc||[]).length?'Also: '+d.svc.join(', '):'',d.budget?'Budget: '+d.budget:'',d.start?'Start: '+d.start:'',d.deadline?'Deadline: '+d.deadline:'',d.notes]]];
+    var lines=['Project brief for BeBrand',''];
+    g.forEach(function(x){var l=x[1].filter(Boolean);lines.push(x[0].toUpperCase());(l.length?l:['Nothing added']).forEach(function(v){lines.push('- '+v)});lines.push('')});
+    return lines.join('\n');
+  }
+  /* before Elementor's own handler: the first step only moves on, and nothing is sent while something is missing */
+  form.addEventListener('submit',function(e){
+    var bad=check();
+    if(bad||step===1){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(bad){if(step!==1)go(1,true);showErr(bad[0]);var el=$(bad[1],form);if(el)el.focus()}else go(2);
+      return;
+    }
+    sentName=(collect().name||'').split(' ')[0];sentBrief=briefText();if(sum)sum.value=sentBrief;
+  },true);
+  formSent(form,function(){
+    try{localStorage.removeItem(KEY)}catch(e){}
+    rail.forEach(function(li){li.classList.remove('cur');li.classList.add('done')});
+    var h=$('#obDoneH');if(h&&sentName)h.textContent='You’re in, '+sentName+'.';
+    var y=form.getBoundingClientRect().top+window.scrollY-96;window.scrollTo(0,Math.max(0,y));
+  });
+  if(back)back.addEventListener('click',function(){if(step===2)go(1)});
+  rail.forEach(function(li,i){var b=li.firstElementChild;if(b)b.addEventListener('click',function(){if(i+1<step)go(i+1)})});
+  form.addEventListener('click',function(e){
+    var c=e.target.closest('#copyBrief');if(!c||!sentBrief)return;
+    var done=function(){var t=c.querySelector('span,p')||c;t.textContent='Copied'};
+    try{navigator.clipboard.writeText(sentBrief).then(done,function(){})}catch(err){}
+  });
+  form.addEventListener('change',function(){hideErr();save()});
+  form.addEventListener('input',save);
+  go(1,true);
+})();
+
+/* ---------- Booking a call: a day and a time to ask for ---------- */
+(function(){
+  var cf=$('#callForm');if(!cf)return;cf.noValidate=true;
+  var dEl=$('#cDays'),tEl=$('#cTimes'),err=$('#callErr'),dayF=$('#c-day'),timeF=$('#c-time'),pick={},asked='';
+  function draw(el,list,key){
+    if(!el)return;
+    el.innerHTML=list.map(function(x){return '<button type="button" class="slot" aria-pressed="false">'+esc(x)+'</button>'}).join('');
+    el.addEventListener('click',function(e){var b=e.target.closest('.slot');if(!b)return;$$('.slot',el).forEach(function(s){var on=s===b;s.classList.toggle('on',on);s.setAttribute('aria-pressed',String(on))});pick[key]=b.textContent;if(err)err.hidden=true});
+  }
+  var days=[],d=new Date();
+  while(days.length<5){d=new Date(d.getTime()+864e5);var w=d.getDay();if(w!==0&&w!==6)days.push(d.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'}))}
+  draw(dEl,days,'day');draw(tEl,['9:00 AM','11:00 AM','2:00 PM','4:00 PM'],'time');
+  cf.addEventListener('submit',function(e){
+    var n=(($('#c-name')||{}).value||'').trim(),m=(($('#c-email')||{}).value||'').trim(),msg='';
+    if(!n)msg='Add your name.';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m))msg='Add a valid email so we can confirm.';else if(!(pick.day&&pick.time))msg='Pick a day and a time.';
+    if(msg){e.preventDefault();e.stopImmediatePropagation();if(err){err.textContent=msg;err.hidden=false}return}
+    if(err)err.hidden=true;
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(x){}
+    if(dayF)dayF.value=pick.day;if(timeF)timeF.value=pick.time+(tz?' ('+tz+' time)':'');
+    asked=pick.day+' at '+pick.time;
+  },true);
+  formSent(cf,function(){var h=$('#callDoneH');if(h&&asked)h.textContent=asked;$$('.slot',cf).forEach(function(s){s.classList.remove('on');s.setAttribute('aria-pressed','false')});pick={}});
+})();
 
 /* arriving with #section in the address */
 if(location.hash.length>1){var hid=location.hash.slice(1);if(hid==='call')openCall();else{var hel=document.getElementById(hid);if(hel)setTimeout(function(){hel.scrollIntoView({block:'start'})},60)}}
