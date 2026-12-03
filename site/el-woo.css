@@ -86,3 +86,7 @@
 .bb-woo .woocommerce .cart_totals h2,.bb-woo .woocommerce .e-checkout-secondary-title,.bb-woo .woocommerce h3{font-family:var(--font-heading,'Outfit'),sans-serif!important;font-weight:500!important;font-size:21px!important;color:var(--w-ink)!important;text-transform:none!important}
 .bb-woo .woocommerce .product-thumbnail img,.bb-woo .woocommerce .product-thumbnail .woocommerce-placeholder{border-radius:12px}
 .bb-woo .woocommerce a.remove{color:var(--w-muted)!important}
+.bb-woo .woocommerce .col-1,.bb-woo .woocommerce .col-2,.bb-woo .woocommerce .woocommerce-additional-fields{border:0!important;border-radius:0!important;padding:0!important;background:none!important}
+.bb-woo .woocommerce #order_review{border:0!important;padding:0!important;border-radius:0!important}
+.bb-woo .woocommerce #payment{margin-top:18px;border:0!important;border-radius:16px!important;padding:16px 18px!important;background:var(--w-fill)!important}
+.bb-woo .woocommerce .e-coupon-anchor-description,.bb-woo .woocommerce .e-checkout__order_review-2 h3{font-size:17px!important}

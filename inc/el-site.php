@@ -118,3 +118,18 @@ function bebrand_el_title_parts( $parts ) {
 }
 add_filter( 'document_title_parts', 'bebrand_el_title_parts', 99 );
 
+/**
+ * Everything in the store is a download, so the checkout asks only for a name and an email (where the receipt and the download
+ * links go), as the design does. A cart with something to ship keeps the full address.
+ */
+function bebrand_el_checkout_fields( $fields ) {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart || WC()->cart->needs_shipping() ) {
+		return $fields;
+	}
+	foreach ( array( 'billing_company', 'billing_country', 'billing_address_1', 'billing_address_2', 'billing_city', 'billing_state', 'billing_postcode', 'billing_phone' ) as $key ) {
+		unset( $fields['billing'][ $key ] );
+	}
+	return $fields;
+}
+add_filter( 'woocommerce_checkout_fields', 'bebrand_el_checkout_fields', 20 );
+
