@@ -629,4 +629,5 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor [hidden]{display:none!important}
 .elementor .e-con.e-div-block-base{--width:auto;--position:static}
 .elementor .e-svg-base>svg{overflow:hidden!important;display:block}
+.elementor .e-svg-base{min-width:0}
 .elementor-location-header{position:sticky;top:0;z-index:30}
