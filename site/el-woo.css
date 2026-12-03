@@ -90,3 +90,8 @@
 .bb-woo .woocommerce #order_review{border:0!important;padding:0!important;border-radius:0!important}
 .bb-woo .woocommerce #payment{margin-top:18px;border:0!important;border-radius:16px!important;padding:16px 18px!important;background:var(--w-fill)!important}
 .bb-woo .woocommerce .e-coupon-anchor-description,.bb-woo .woocommerce .e-checkout__order_review-2 h3{font-size:17px!important}
+.bb-woo .woocommerce .woocommerce-MyAccount-navigation a{border-radius:12px!important;font-family:var(--font-body,'DM Sans'),sans-serif!important;color:var(--w-char)!important}
+.bb-woo .woocommerce .woocommerce-MyAccount-navigation .is-active a,.bb-woo .woocommerce .woocommerce-MyAccount-navigation a:hover{color:var(--w-ink)!important;background:var(--w-fill)!important}
+.bb-woo .woocommerce .woocommerce-MyAccount-content a{color:var(--w-pri-d)!important}
+.bb-woo .woocommerce .e-my-account-tab__dashboard .woocommerce-MyAccount-content-wrapper,.bb-woo .woocommerce .woocommerce-MyAccount-content-wrapper{border:1px solid var(--w-line)!important;border-radius:20px!important}
+.bb-woo .woocommerce .woocommerce-checkout-review-order-table{border:0!important}
