@@ -636,6 +636,8 @@ document.addEventListener('click',function(e){
   var l=e.target.closest?e.target.closest('.t-label'):null;if(!l||e.target.closest('input,select,textarea,a,button'))return;
   var i=l.querySelector('input');if(i&&!i.disabled)i.click();
 });
+/* Elementor writes a choice's value with its spaces as "&#x20;" (escaped twice): put the plain words back, for the email and the brief */
+$$('form.e-form-base input[type="radio"],form.e-form-base input[type="checkbox"]').forEach(function(i){var v=i.getAttribute('value');if(v&&/&#x?[0-9a-f]+;|&amp;|&quot;/i.test(v)){var t=document.createElement('textarea');t.innerHTML=v;i.value=t.value;i.setAttribute('value',t.value)}});
 /* a label whose field got its id from Elementor (a list to choose from) is tied to the field beside it */
 $$('label[for]').forEach(function(l){if(document.getElementById(l.htmlFor))return;var f=l.parentElement&&l.parentElement.querySelector('select,input,textarea');if(f&&f.id)l.htmlFor=f.id});
 /* Elementor marks the form once the entry is saved */
