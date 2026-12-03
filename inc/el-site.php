@@ -106,3 +106,15 @@ function bebrand_el_product_content( $content, $widget ) {
 }
 add_filter( 'elementor/widget/render_content', 'bebrand_el_product_content', 10, 2 );
 
+/**
+ * A page whose search title already names BeBrand (the titles set from the design, such as "About BeBrand | Digital agency
+ * for real estate websites") is sent as it is, without WordPress adding the site name or tagline a second time.
+ */
+function bebrand_el_title_parts( $parts ) {
+	if ( ! empty( $parts['title'] ) && false !== stripos( $parts['title'], 'BeBrand' ) ) {
+		unset( $parts['site'], $parts['tagline'] );
+	}
+	return $parts;
+}
+add_filter( 'document_title_parts', 'bebrand_el_title_parts', 99 );
+
