@@ -25,6 +25,10 @@ function bebrand_el_assets() {
 	$js_v  = file_exists( $dir . 'el-site.js' ) ? (string) filemtime( $dir . 'el-site.js' ) : BEBRAND_VERSION;
 	wp_enqueue_style( 'bebrand-fonts', BEBRAND_FONTS, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 	wp_enqueue_style( 'bebrand-el', $base . 'el-site.css', array(), $css_v );
+	if ( function_exists( 'is_woocommerce' ) && ( is_cart() || is_checkout() || is_account_page() || is_woocommerce() ) ) {
+		$woo_v = file_exists( $dir . 'el-woo.css' ) ? (string) filemtime( $dir . 'el-woo.css' ) : BEBRAND_VERSION;
+		wp_enqueue_style( 'bebrand-el-woo', $base . 'el-woo.css', array( 'bebrand-el' ), $woo_v );
+	}
 	// "?bbplain=1" shows a signed-in editor the page as it is laid out before the script touches it (for checking the layout).
 	if ( isset( $_GET['bbplain'] ) && current_user_can( 'edit_pages' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return;

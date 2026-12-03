@@ -1,0 +1,70 @@
+/* BeBrand: the store's WooCommerce parts (cart, checkout, account, notices) in the site's look. Written by hand; the pages
+   around them are Elementor elements. Everything is inside .bb-woo, the block that holds the WooCommerce element. */
+.bb-woo{--w-ink:var(--ink,#101418);--w-char:#252C36;--w-text:var(--body-text,#454E5B);--w-muted:var(--muted,#5B6472);--w-line:var(--line,#E7E9EE);--w-line2:#CDD3DB;--w-fill:var(--soft-grey,#F4F5F7);--w-pri:var(--brand-blue,#0F6FE6);--w-pri-d:var(--brand-blue-dark,#0B5CC4);--w-tint:#F3F8FE;
+  color:var(--w-char);font-family:var(--font-body,'DM Sans'),ui-sans-serif,system-ui,sans-serif;font-size:15.5px;line-height:1.6}
+.bb-woo h2,.bb-woo h3,.bb-woo legend{margin:0 0 14px;font-family:var(--font-heading,'Outfit'),'DM Sans',sans-serif;font-weight:500;font-size:21px;line-height:1.2;letter-spacing:-.01em;color:var(--w-ink)}
+.bb-woo a{color:var(--w-pri-d);text-underline-offset:3px}
+.bb-woo a:hover{color:var(--w-ink)}
+
+/* tables: lines between rows, no boxes */
+.bb-woo table.shop_table,.bb-woo table.woocommerce-table,.bb-woo table.woocommerce-orders-table{width:100%;margin:0;border:0;border-top:1px solid var(--w-line);border-collapse:collapse;border-radius:0;background:none}
+.bb-woo table.shop_table th,.bb-woo table.shop_table td,.bb-woo table.woocommerce-table th,.bb-woo table.woocommerce-table td{padding:16px 10px;border:0;border-bottom:1px solid var(--w-line);background:none;vertical-align:middle;text-align:left}
+.bb-woo table.shop_table thead th{padding-block:12px;font-size:13.5px;font-weight:500;color:var(--w-muted)}
+.bb-woo table.shop_table td.product-name a,.bb-woo table.shop_table .product-name a{color:var(--w-ink);text-decoration:none;font-weight:500}
+.bb-woo table.shop_table td.product-name a:hover{text-decoration:underline}
+.bb-woo .amount,.bb-woo .product-subtotal,.bb-woo .product-price{font-family:var(--font-heading,'Outfit'),'DM Sans',sans-serif;font-weight:500;color:var(--w-ink)}
+.bb-woo .order-total .amount{font-size:21px}
+.bb-woo a.remove{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--w-muted)!important;background:none;font-size:22px;line-height:1;text-decoration:none}
+.bb-woo a.remove:hover{background:var(--w-fill)!important;color:var(--w-ink)!important}
+.bb-woo td.product-thumbnail img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+
+/* the summary beside the cart and the order on the checkout */
+.bb-woo .cart_totals,.bb-woo .e-checkout__order_review,.bb-woo #order_review,.bb-woo .woocommerce-order-overview{padding:clamp(20px,2.2vw,28px);border:1px solid var(--w-line);border-radius:20px;background:#fff}
+.bb-woo .cart_totals table.shop_table,.bb-woo #order_review table.shop_table{border-top:0}
+.bb-woo .cart_totals table th,.bb-woo .cart_totals table td{padding:10px 0}
+.bb-woo .e-cart__column,.bb-woo .e-checkout__column{min-width:0}
+
+/* buttons: the brand pill */
+.bb-woo .button,.bb-woo button.button,.bb-woo a.button,.bb-woo input.button,.bb-woo .checkout-button,.bb-woo #place_order,.bb-woo .woocommerce-button,.bb-woo button[type=submit]{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:1px solid var(--w-pri);border-radius:999px;background:var(--w-pri);color:#fff;font-family:var(--font-body,'DM Sans'),sans-serif;font-size:15px;font-weight:500;line-height:1;text-decoration:none;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.bb-woo .button:hover,.bb-woo button.button:hover,.bb-woo a.button:hover,.bb-woo .checkout-button:hover,.bb-woo #place_order:hover,.bb-woo button[type=submit]:hover{background:var(--w-pri-d);border-color:var(--w-pri-d);color:#fff}
+.bb-woo .checkout-button,.bb-woo #place_order{width:100%}
+.bb-woo .button[name=update_cart],.bb-woo .coupon .button{background:#fff;color:var(--w-ink);border-color:var(--w-line2)}
+.bb-woo .button[name=update_cart]:hover,.bb-woo .coupon .button:hover{background:var(--w-fill);border-color:var(--w-ink);color:var(--w-ink)}
+.bb-woo .button:disabled,.bb-woo .button[disabled]{opacity:.5;cursor:default}
+
+/* fields */
+.bb-woo label{display:block;margin:0 0 6px;font-size:14px;font-weight:500;color:var(--w-ink)}
+.bb-woo label .required{color:var(--w-muted);text-decoration:none}
+.bb-woo input.input-text,.bb-woo input[type=text],.bb-woo input[type=email],.bb-woo input[type=tel],.bb-woo input[type=password],.bb-woo select,.bb-woo textarea,.bb-woo .select2-selection{box-sizing:border-box;width:100%;min-height:42px;padding:8px 14px;border:1px solid transparent;border-radius:12px;background:var(--w-fill);color:var(--w-ink);font:inherit;font-size:15px;outline:0;transition:background .15s ease,border-color .15s ease}
+.bb-woo input:focus,.bb-woo select:focus,.bb-woo textarea:focus{border-color:var(--w-pri);background:#fff}
+.bb-woo .form-row{margin:0 0 14px;padding:0}
+.bb-woo .coupon{display:flex;gap:8px;align-items:center}
+.bb-woo .coupon input.input-text{width:auto;min-width:180px}
+
+/* messages */
+.bb-woo .woocommerce-message,.bb-woo .woocommerce-info,.bb-woo .woocommerce-error,.bb-woo .wc-block-components-notice-banner,.bb-woo .e-woocommerce-notices-wrapper>*{margin:0 0 18px;padding:14px 18px;border:0;border-radius:16px;background:var(--w-tint);color:var(--w-char);font-size:15px;list-style:none}
+.bb-woo .woocommerce-error{background:#FFF1F0;color:#7A1C14}
+.bb-woo .woocommerce-message::before,.bb-woo .woocommerce-info::before,.bb-woo .woocommerce-error::before{display:none}
+.bb-woo .woocommerce-message .button,.bb-woo .woocommerce-info .button{min-height:38px;float:right;margin-left:12px}
+.bb-woo .cart-empty{font-size:17px;color:var(--w-text)}
+.bb-woo .return-to-shop{margin-top:16px}
+
+/* the account: its menu as the site's pills */
+.bb-woo .woocommerce-MyAccount-navigation ul{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px;padding:0;list-style:none;border:0}
+.bb-woo .woocommerce-MyAccount-navigation li{margin:0;padding:0;border:0}
+.bb-woo .woocommerce-MyAccount-navigation a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--w-line2);border-radius:999px;background:#fff;color:var(--w-char);font-size:14.5px;font-weight:500;text-decoration:none}
+.bb-woo .woocommerce-MyAccount-navigation .is-active a,.bb-woo .woocommerce-MyAccount-navigation a:hover{background:var(--w-ink);border-color:var(--w-ink);color:#fff}
+.bb-woo .woocommerce-MyAccount-content{min-width:0}
+
+/* payment */
+.bb-woo #payment{border-radius:16px;background:var(--w-fill)}
+.bb-woo #payment ul.payment_methods{padding:16px 18px;border-bottom:1px solid var(--w-line)}
+.bb-woo #payment div.payment_box{border-radius:12px;background:#fff;color:var(--w-text)}
+.bb-woo #payment div.payment_box::before{display:none}
+.bb-woo .woocommerce-privacy-policy-text,.bb-woo .woocommerce-terms-and-conditions-wrapper{font-size:13.5px;color:var(--w-muted)}
+
+@media (max-width:767px){
+  .bb-woo table.shop_table_responsive tr td{padding:10px 0}
+  .bb-woo .coupon{flex-wrap:wrap}
+  .bb-woo .coupon input.input-text{width:100%}
+}
