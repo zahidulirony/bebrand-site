@@ -624,6 +624,38 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor #ob-svc-l > span{font-weight: 400; color: var(--muted); font-size: 13px;}
 .elementor .arch-copy h2 > em{font-style: normal; background-image: linear-gradient(90deg, rgb(15, 111, 230), rgb(47, 147, 245)); background-clip: text; color: transparent;}
 .elementor .ft-cta h2 > em{font-style: normal; background-clip: text; display: block; width: fit-content; background-image: linear-gradient(90deg, rgb(191, 224, 253), rgb(255, 255, 255)); color: transparent;}
+.elementor .pg-prose.first p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
+.elementor .pg-prose.first p > strong > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-prose.first p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-prose.first p > a:nth-of-type(1){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-prose.first p > a:nth-of-type(2){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-prose.first p > a:nth-of-type(3){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-meta > span{box-sizing: border-box;}
+.elementor .pg-ap-txt p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-card-k > i{box-sizing: border-box; font-style: normal; margin: 0px 1px; color: inherit;}
+.elementor .pg-card-t > a{box-sizing: border-box; color: var(--ink); text-decoration: none;}
+.elementor .pg-card-k > i{box-sizing: border-box; font-style: normal; margin: 0px 3px; color: var(--b-line2);}
+.elementor .pg-fq-h p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-acc p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-ab-t > span{box-sizing: border-box; display: block; margin: 0px 0px 8px; font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 1.3; letter-spacing: 0px; color: rgba(255, 255, 255, 0.9);}
+.elementor .pg-ui-rows span > i{box-sizing: border-box; display: block; width: 72px; height: 8px; border-radius: 4px; background: var(--b-line2);}
+.elementor .pg-ui-rows span > i{box-sizing: border-box; display: block; height: 8px; border-radius: 4px; background: var(--b-line2); width: 92px;}
+.elementor .pg-ui-rows span > i{box-sizing: border-box; display: block; height: 8px; border-radius: 4px; background: var(--b-line2); width: 48px;}
+.elementor .pg-meta > a{box-sizing: border-box; color: var(--muted); text-underline-offset: 3px;}
+.elementor .pg-meta > span:nth-of-type(1){box-sizing: border-box;}
+.elementor .pg-meta > span:nth-of-type(2){box-sizing: border-box;}
+.elementor .pg-meta > span:nth-of-type(3){box-sizing: border-box;}
+.elementor .pg-prose p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
+.elementor .pg-prose p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-q p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-prose p > a:nth-of-type(1){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-prose p > a:nth-of-type(2){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-meta > span:nth-of-type(4){box-sizing: border-box;}
+.elementor .pg-sxs h3 > span{box-sizing: border-box; flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-blue); color: rgb(255, 255, 255); font-family: var(--font-body); font-size: 13px; font-weight: 600;}
+.elementor .pg-in-ck p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
+.elementor .pg-sxs-items p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
+.elementor .pg-res-facts p > a:nth-of-type(1){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-res-facts p > a:nth-of-type(2){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
 /* joins to WordPress and Elementor */
 :root{--b-pri:var(--brand-blue,#0F6FE6);--b-pri-d:var(--brand-blue-dark,#0B5CC4);--b-ink:var(--ink,#101418);--b-text:var(--body-text,#454E5B);--b-muted:var(--muted,#5B6472);--b-line:var(--line,#E7E9EE);--b-fill:var(--soft-grey,#F4F5F7)}
 .elementor [hidden]{display:none!important}
@@ -633,6 +665,9 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor form.e-form-base.form-state-success>.e-form-success-message-base.pane{display:grid}
 .elementor .call-dlg{position:fixed;inset:0;z-index:999;height:fit-content;box-shadow:0 0 0 100vmax rgba(16,24,40,.45)}
 .elementor .call-dlg[open]{display:block}
+.elementor .pg-lib[data-rf="res"] .pg-rc:not([data-who~="res"]),.elementor .pg-lib[data-rf="com"] .pg-rc:not([data-who~="com"]),.elementor .pg-lib[data-rf="firm"] .pg-rc:not([data-who~="firm"]){display:none}
+.elementor .pg-filter .t-label{cursor:pointer}
+.elementor .pg-filter .t-label.on{background:var(--b-ink);border-color:var(--b-ink);color:#fff}
 .elementor .e-svg-base>svg{overflow:hidden!important;display:block}
 .elementor .e-svg-base{min-width:0}
 .elementor-location-header{position:sticky;top:0;z-index:30}

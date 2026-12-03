@@ -736,6 +736,27 @@ var pickPlan=null;
   formSent(cf,function(){var h=$('#callDoneH');if(h&&asked)h.textContent=asked;$$('.slot',cf).forEach(function(s){s.classList.remove('on');s.setAttribute('aria-pressed','false')});pick={}});
 })();
 
+/* ---------- Pages ---------- */
+/* the list of headings beside an article: shut on a narrow screen, and the heading being read is marked */
+if(window.matchMedia&&matchMedia('(max-width:1023px)').matches)$$('.pg-toc details[open]').forEach(function(d){d.removeAttribute('open')});
+(function(){
+  var links=$$('.pg-toc a[href*="#"]');if(!links.length)return;
+  var toc=$('.pg-toc'),hs=links.map(function(a){return document.getElementById(a.getAttribute('href').split('#')[1])}),cur=-1,tk=0;
+  function upd(){tk=0;var i=-1;for(var k=0;k<hs.length;k++){if(hs[k]&&hs[k].getBoundingClientRect().top<=140)i=k;else break}
+    if(i>=0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)i=hs.length-1;
+    if(i===cur)return;if(cur>=0)links[cur].removeAttribute('aria-current');cur=i;if(i<0)return;
+    var l=links[i];l.setAttribute('aria-current','location');if(toc.scrollHeight>toc.clientHeight+2){var y=l.offsetTop-toc.clientHeight/2;toc.scrollTop=y<0?0:y}}
+  function on(){if(!tk)tk=requestAnimationFrame(upd)}
+  window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);upd();
+})();
+/* the filter above the resources: the choices are buttons here (on the design they are radio fields) */
+$$('.pg-filter').forEach(function(f){
+  var lib=f.closest('.pg-lib'),ls=$$('[data-for]',f);if(!ls.length||!lib)return;
+  function pick(l){ls.forEach(function(x){var on=x===l;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});lib.setAttribute('data-rf',(l.getAttribute('data-for')||'').replace(/^pg-rf-/,''))}
+  ls.forEach(function(l){l.addEventListener('click',function(){pick(l)});l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(l)}})});
+  pick(ls[0]);
+});
+
 /* arriving with #section in the address */
 if(location.hash.length>1){var hid=location.hash.slice(1);if(hid==='call')openCall();else{var hel=document.getElementById(hid);if(hel)setTimeout(function(){hel.scrollIntoView({block:'start'})},60)}}
 })();
