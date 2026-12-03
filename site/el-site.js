@@ -8,7 +8,7 @@ var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var calm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
-(function(){var t=$('#audTrack');if(t)t.innerHTML+=t.innerHTML.replace(/<li>/g,'<li aria-hidden="true">')})();
+(function(){var t=$('#audTrack');if(!t||t.querySelector('[aria-hidden]'))return;[].slice.call(t.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');k.removeAttribute('id');t.appendChild(k)})})();
 
 /* ---------- Live sky ----------
    The hero background is a real sky, drawn live on a canvas: a clean blue that runs from deep at the top, where the words sit, to
