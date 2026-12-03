@@ -68,3 +68,21 @@
   .bb-woo .coupon{flex-wrap:wrap}
   .bb-woo .coupon input.input-text{width:100%}
 }
+
+/* Elementor's own store elements draw boxes and use the theme kit's default colours: they give way to the site's look */
+.bb-woo .e-cart-section,.bb-woo .e-checkout__container .e-checkout-section,.bb-woo .e-coupon-box,.bb-woo .e-checkout__order_review-2,.bb-woo .e-woocommerce-login-section{border:0!important;border-radius:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+.bb-woo .e-shop-table.e-cart-section{border-top:1px solid var(--w-line)!important}
+.bb-woo .e-cart-totals.e-cart-section,.bb-woo .e-checkout__order_review{border:1px solid var(--w-line)!important;border-radius:20px!important;padding:clamp(20px,2.2vw,28px)!important;background:#fff!important}
+.bb-woo .cart_totals{border:0!important;padding:0!important;border-radius:0!important}
+.bb-woo .coupon.e-cart-section{margin-top:18px}
+.bb-woo td.actions,.bb-woo .shop_table td,.bb-woo .shop_table th{border-left:0!important;border-right:0!important;border-top:0!important}
+.bb-woo .woocommerce td.product-name a,.bb-woo .woocommerce .product-name a{color:var(--w-ink)!important;font-weight:500}
+.bb-woo .woocommerce a.button,.bb-woo .woocommerce button.button,.bb-woo .woocommerce a.checkout-button,.bb-woo .woocommerce .wc-proceed-to-checkout .checkout-button,.bb-woo .woocommerce #place_order,.bb-woo .woocommerce button[type=submit]{min-height:50px!important;padding:0 24px!important;border:1px solid var(--w-pri)!important;border-radius:999px!important;background:var(--w-pri)!important;color:#fff!important;font-family:var(--font-body,'DM Sans'),sans-serif!important;font-size:15px!important;font-weight:500!important;line-height:1!important;text-transform:none!important;letter-spacing:0!important}
+.bb-woo .woocommerce a.button:hover,.bb-woo .woocommerce button.button:hover,.bb-woo .woocommerce .wc-proceed-to-checkout .checkout-button:hover,.bb-woo .woocommerce #place_order:hover,.bb-woo .woocommerce button[type=submit]:hover{background:var(--w-pri-d)!important;border-color:var(--w-pri-d)!important}
+.bb-woo .woocommerce button.button[name=update_cart],.bb-woo .woocommerce button.e-apply-coupon,.bb-woo .woocommerce .coupon button.button{background:#fff!important;border-color:var(--w-line2)!important;color:var(--w-ink)!important}
+.bb-woo .woocommerce button.button[name=update_cart]:hover,.bb-woo .woocommerce button.e-apply-coupon:hover,.bb-woo .woocommerce .coupon button.button:hover{background:var(--w-fill)!important;border-color:var(--w-ink)!important}
+.bb-woo .woocommerce input.input-text,.bb-woo .woocommerce select,.bb-woo .woocommerce textarea,.bb-woo .woocommerce .select2-container .select2-selection{border:1px solid transparent!important;border-radius:12px!important;background:var(--w-fill)!important;color:var(--w-ink)!important;min-height:42px;font-size:15px!important}
+.bb-woo .woocommerce input.input-text:focus,.bb-woo .woocommerce select:focus,.bb-woo .woocommerce textarea:focus{border-color:var(--w-pri)!important;background:#fff!important}
+.bb-woo .woocommerce .cart_totals h2,.bb-woo .woocommerce .e-checkout-secondary-title,.bb-woo .woocommerce h3{font-family:var(--font-heading,'Outfit'),sans-serif!important;font-weight:500!important;font-size:21px!important;color:var(--w-ink)!important;text-transform:none!important}
+.bb-woo .woocommerce .product-thumbnail img,.bb-woo .woocommerce .product-thumbnail .woocommerce-placeholder{border-radius:12px}
+.bb-woo .woocommerce a.remove{color:var(--w-muted)!important}
