@@ -657,6 +657,46 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor .pg-sxs-items p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
 .elementor .pg-res-facts p > a:nth-of-type(1){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
 .elementor .pg-res-facts p > a:nth-of-type(2){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-lead > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-mk-k > i{box-sizing: border-box; margin-left: 1.2cqw; font-style: normal; font-weight: 500; color: var(--muted);}
+.elementor .pg-pc-t > a{box-sizing: border-box; color: inherit; text-decoration: none;}
+.elementor .pg-pc-price > span{box-sizing: border-box; font-size: 0.86em; color: var(--muted);}
+.elementor .pg-bd-t p > a:nth-of-type(1){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(2){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(3){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(4){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(5){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(6){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(7){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(8){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-prose.first.pg-store-how p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
+.elementor .pg-prose.first.pg-store-how p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-bd-price > span > b{box-sizing: border-box; display: block; font-family: var(--font-heading); font-weight: 500; font-size: 24px; letter-spacing: -0.02em; color: var(--ink);}
+.elementor .pg-pdp-price > span{box-sizing: border-box; display: inline-flex; align-items: center; min-height: 32px; padding: 0px 12px; border-radius: 999px; background: var(--soft-grey); font-size: 13.5px; font-weight: 600; line-height: 1; color: var(--b-char); white-space: nowrap; font-family: var(--font-body);}
+.elementor .pg-gs-l > span > i:nth-of-type(1){box-sizing: border-box; display: block; padding: 2.3cqw 3.2cqw; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; font-size: 3.1cqw; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.elementor .pg-gs-l > span > i:nth-of-type(2){box-sizing: border-box; display: block; padding: 2.3cqw 3.2cqw; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; font-size: 3.1cqw; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.elementor .pg-gs-l > span > i:nth-of-type(3){box-sizing: border-box; display: block; padding: 2.3cqw 3.2cqw; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; font-size: 3.1cqw; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.elementor .pg-gs-l > span > i:nth-of-type(4){box-sizing: border-box; display: block; padding: 2.3cqw 3.2cqw; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; font-size: 3.1cqw; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.elementor .pg-gs-l > span > i:nth-of-type(5){box-sizing: border-box; display: block; padding: 2.3cqw 3.2cqw; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; font-size: 3.1cqw; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.elementor .pg-gs-chips > span > i{box-sizing: border-box; padding: 3cqw 4.6cqw; border-radius: 999px; background: rgb(255, 255, 255); font-family: var(--font-heading); font-style: normal; font-weight: 500; font-size: 5.4cqw; line-height: 1;}
+.elementor .pg-pdp-bar-t > span > b{box-sizing: border-box;}
+@media (max-width:1024px){.elementor .pg-pdp-bar-t > span > b{overflow: hidden; font-size: 14px; font-weight: 600; color: var(--ink); text-overflow: ellipsis; white-space: nowrap;}}
+.elementor .pg-gs-st > span > i:nth-of-type(1)::before{content: counter(gst); flex: 0 0 auto; display: grid; place-items: center; width: 7cqw; height: 7cqw; border-radius: 50%; background: var(--b-ck,var(--b-ink)); color: rgb(255, 255, 255); font-size: 3.2cqw;}
+.elementor .pg-gs-st > span > i:nth-of-type(2)::before{content: counter(gst); flex: 0 0 auto; display: grid; place-items: center; width: 7cqw; height: 7cqw; border-radius: 50%; background: var(--b-ck,var(--b-ink)); color: rgb(255, 255, 255); font-size: 3.2cqw;}
+.elementor .pg-gs-st > span > i:nth-of-type(3)::before{content: counter(gst); flex: 0 0 auto; display: grid; place-items: center; width: 7cqw; height: 7cqw; border-radius: 50%; background: var(--b-ck,var(--b-ink)); color: rgb(255, 255, 255); font-size: 3.2cqw;}
+.elementor .pg-rv-empty p > span{box-sizing: border-box;}
+.elementor .pg-rv-empty p > span > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-gs-chips > span > i:nth-of-type(1){box-sizing: border-box; padding: 3cqw 4.6cqw; border-radius: 999px; background: rgb(255, 255, 255); font-family: var(--font-heading); font-style: normal; font-weight: 500; font-size: 5.4cqw; line-height: 1;}
+.elementor .pg-gs-chips > span > i:nth-of-type(2){box-sizing: border-box; padding: 3cqw 4.6cqw; border-radius: 999px; background: rgb(255, 255, 255); font-family: var(--font-heading); font-style: normal; font-weight: 500; font-size: 5.4cqw; line-height: 1;}
+.elementor .pg-gs-st > span > i:nth-of-type(1){box-sizing: border-box; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; counter-increment: gst 1; display: flex; align-items: center; gap: 3cqw; padding: 3cqw 3.6cqw; font-size: 4cqw; font-weight: 500;}
+.elementor .pg-gs-st > span > i:nth-of-type(2){box-sizing: border-box; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; counter-increment: gst 1; display: flex; align-items: center; gap: 3cqw; padding: 3cqw 3.6cqw; font-size: 4cqw; font-weight: 500;}
+.elementor .pg-gs-st > span > i:nth-of-type(3){box-sizing: border-box; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; counter-increment: gst 1; display: flex; align-items: center; gap: 3cqw; padding: 3cqw 3.6cqw; font-size: 4cqw; font-weight: 500;}
+.elementor .pg-gs-chips > span > i:nth-of-type(3){box-sizing: border-box; padding: 3cqw 4.6cqw; border-radius: 999px; background: rgb(255, 255, 255); font-family: var(--font-heading); font-style: normal; font-weight: 500; font-size: 5.4cqw; line-height: 1;}
+.elementor .pg-gs-chips > span > i:nth-of-type(4){box-sizing: border-box; padding: 3cqw 4.6cqw; border-radius: 999px; background: rgb(255, 255, 255); font-family: var(--font-heading); font-style: normal; font-weight: 500; font-size: 5.4cqw; line-height: 1;}
+.elementor .pg-pdp-price > span:nth-of-type(1){box-sizing: border-box; font-size: 0.86em; color: var(--muted);}
+.elementor .pg-pdp-price > span:nth-of-type(2){box-sizing: border-box; display: inline-flex; align-items: center; min-height: 32px; padding: 0px 12px; border-radius: 999px; background: var(--soft-grey); font-size: 13.5px; font-weight: 600; line-height: 1; color: var(--b-char); white-space: nowrap; font-family: var(--font-body);}
+.elementor .pg-pdp-bar-t span > span{box-sizing: border-box;}
+@media (max-width:1024px){.elementor .pg-pdp-bar-t span > span{font-size: inherit;}}
 /* joins to WordPress and Elementor */
 :root{--b-pri:var(--brand-blue,#0F6FE6);--b-pri-d:var(--brand-blue-dark,#0B5CC4);--b-ink:var(--ink,#101418);--b-text:var(--body-text,#454E5B);--b-muted:var(--muted,#5B6472);--b-line:var(--line,#E7E9EE);--b-fill:var(--soft-grey,#F4F5F7)}
 .elementor [hidden]{display:none!important}
