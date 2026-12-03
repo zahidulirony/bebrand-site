@@ -1,0 +1,83 @@
+{
+ "agent-website-checklist": {
+  "file": "downloads/bebrand-agent-website-checklist.pdf",
+  "bytes": 65117,
+  "size": "64 KB",
+  "pages": 2,
+  "w": 600,
+  "h": 776,
+  "sheets": null
+ },
+ "website-launch-checklist": {
+  "file": "downloads/bebrand-website-launch-checklist.pdf",
+  "bytes": 53479,
+  "size": "52 KB",
+  "pages": 2,
+  "w": 600,
+  "h": 776,
+  "sheets": null
+ },
+ "website-content-checklist": {
+  "file": "downloads/bebrand-website-content-checklist.pdf",
+  "bytes": 57234,
+  "size": "56 KB",
+  "pages": 2,
+  "w": 600,
+  "h": 776,
+  "sheets": null
+ },
+ "idx-question-sheet": {
+  "file": "downloads/bebrand-idx-question-sheet.pdf",
+  "bytes": 47205,
+  "size": "46 KB",
+  "pages": 2,
+  "w": 600,
+  "h": 776,
+  "sheets": null
+ },
+ "local-seo-checklist": {
+  "file": "downloads/bebrand-local-seo-checklist.pdf",
+  "bytes": 47961,
+  "size": "47 KB",
+  "pages": 2,
+  "w": 600,
+  "h": 776,
+  "sheets": null
+ },
+ "neighborhood-page-template": {
+  "file": "downloads/bebrand-neighborhood-page-template.docx",
+  "bytes": 20695,
+  "size": "20 KB",
+  "pages": 2,
+  "w": 600,
+  "h": 776,
+  "sheets": null
+ },
+ "lead-routing-plan": {
+  "file": "downloads/bebrand-lead-routing-plan.docx",
+  "bytes": 20503,
+  "size": "20 KB",
+  "pages": 2,
+  "w": 600,
+  "h": 776,
+  "sheets": null
+ },
+ "commercial-listing-data-sheet": {
+  "file": "downloads/bebrand-commercial-listing-data-sheet.xlsx",
+  "bytes": 25735,
+  "size": "25 KB",
+  "pages": null,
+  "w": 600,
+  "h": 776,
+  "sheets": 3
+ },
+ "redirect-map": {
+  "file": "downloads/bebrand-redirect-map.xlsx",
+  "bytes": 12867,
+  "size": "13 KB",
+  "pages": null,
+  "w": 600,
+  "h": 776,
+  "sheets": 2
+ }
+}
