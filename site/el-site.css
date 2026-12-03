@@ -616,11 +616,11 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor .caps-more > a:nth-of-type(1){color: var(--brand-blue-dark); text-underline-offset: 3px;}
 .elementor .caps-more > a:nth-of-type(2){color: var(--brand-blue-dark); text-underline-offset: 3px;}
 .elementor .caps-more > a:nth-of-type(3){color: var(--brand-blue-dark); text-underline-offset: 3px;}
-.elementor .also * > a{color: var(--body-text);}
+.elementor .also p > a{color: var(--body-text);}
 .elementor #blog-h > em{font-style: normal; background-image: linear-gradient(90deg, rgb(15, 111, 230), rgb(47, 147, 245)); background-clip: text; color: transparent;}
 .elementor .ob-h > em{font-style: normal; color: rgb(255, 255, 255); background-image: none; background-clip: border-box;}
 .elementor #obRail button > span{width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--b-line); background: var(--b-card); display: grid; place-items: center; font-size: 13px; font-variant-numeric: tabular-nums; flex-shrink: 0;}
-.elementor .field * > span{font-weight: 400; color: var(--muted); font-size: 13px;}
+.elementor .field label > span{font-weight: 400; color: var(--muted); font-size: 13px;}
 .elementor #ob-svc-l > span{font-weight: 400; color: var(--muted); font-size: 13px;}
 .elementor .arch-copy h2 > em{font-style: normal; background-image: linear-gradient(90deg, rgb(15, 111, 230), rgb(47, 147, 245)); background-clip: text; color: transparent;}
 .elementor .ft-cta h2 > em{font-style: normal; background-clip: text; display: block; width: fit-content; background-image: linear-gradient(90deg, rgb(191, 224, 253), rgb(255, 255, 255)); color: transparent;}
