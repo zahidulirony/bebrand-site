@@ -80,3 +80,29 @@ add_filter(
 	}
 );
 
+/**
+ * The theme works with WooCommerce: its store pages are Elementor templates (store, product page) and Elementor pages (cart,
+ * checkout, account). Without this, WooCommerce replaces a product's own content with its standard product layout.
+ */
+function bebrand_el_woocommerce_support() {
+	add_theme_support( 'woocommerce' );
+}
+add_action( 'after_setup_theme', 'bebrand_el_woocommerce_support' );
+
+/**
+ * On a product page, the Post Content element of the product template shows the product's own Elementor content.
+ */
+function bebrand_el_product_content( $content, $widget ) {
+	if ( 'theme-post-content' !== $widget->get_name() || ! function_exists( 'is_product' ) || ! is_product() ) {
+		return $content;
+	}
+	$id       = get_the_ID();
+	$document = \Elementor\Plugin::$instance->documents->get( $id );
+	if ( ! $document || ! $document->is_built_with_elementor() ) {
+		return $content;
+	}
+	$built = \Elementor\Plugin::$instance->frontend->get_builder_content( $id, true );
+	return $built ? $built : $content;
+}
+add_filter( 'elementor/widget/render_content', 'bebrand_el_product_content', 10, 2 );
+
