@@ -19,9 +19,13 @@ function bebrand_el_assets() {
 	wp_dequeue_style( 'bebrand-motion' );
 	wp_dequeue_script( 'bebrand-motion' );
 	$base = get_template_directory_uri() . '/site/';
+	$dir  = get_template_directory() . '/site/';
+	// The version is the time each file last changed, so a new stylesheet or script is never served from an old copy.
+	$css_v = file_exists( $dir . 'el-site.css' ) ? (string) filemtime( $dir . 'el-site.css' ) : BEBRAND_VERSION;
+	$js_v  = file_exists( $dir . 'el-site.js' ) ? (string) filemtime( $dir . 'el-site.js' ) : BEBRAND_VERSION;
 	wp_enqueue_style( 'bebrand-fonts', BEBRAND_FONTS, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-	wp_enqueue_style( 'bebrand-el', $base . 'el-site.css', array(), BEBRAND_VERSION );
-	wp_enqueue_script( 'bebrand-el', $base . 'el-site.js', array(), BEBRAND_VERSION, true );
+	wp_enqueue_style( 'bebrand-el', $base . 'el-site.css', array(), $css_v );
+	wp_enqueue_script( 'bebrand-el', $base . 'el-site.js', array(), $js_v, true );
 	wp_localize_script( 'bebrand-el', 'bbSite', array( 'base' => $base, 'home' => home_url( '/' ) ) );
 }
 add_action( 'wp_enqueue_scripts', 'bebrand_el_assets', 200 );
