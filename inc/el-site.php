@@ -1,0 +1,48 @@
+<?php
+/**
+ * The site as built with Elementor's own elements (header and footer parts, pages, store).
+ *
+ * Elementor carries the structure, the texts, the pictures and the styles of each element and class. This file adds what
+ * Elementor's elements cannot carry: the stylesheet with the states, pseudo-elements and keyframes (site/el-site.css) and the
+ * script with the motion and the small behaviours (site/el-site.js). Both find the elements by the same ids and class names the
+ * design has always used, which Elementor prints on its elements.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Loads the stylesheet and the script on every page of the site except the two older whole-page templates. */
+function bebrand_el_assets() {
+	if ( is_admin() || bebrand_is_landing() ) {
+		return;
+	}
+	wp_dequeue_style( 'bebrand' );
+	wp_dequeue_style( 'bebrand-motion' );
+	wp_dequeue_script( 'bebrand-motion' );
+	$base = get_template_directory_uri() . '/site/';
+	wp_enqueue_style( 'bebrand-fonts', BEBRAND_FONTS, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+	wp_enqueue_style( 'bebrand-el', $base . 'el-site.css', array(), BEBRAND_VERSION );
+	wp_enqueue_script( 'bebrand-el', $base . 'el-site.js', array(), BEBRAND_VERSION, true );
+	wp_localize_script( 'bebrand-el', 'bbSite', array( 'base' => $base, 'home' => home_url( '/' ) ) );
+}
+add_action( 'wp_enqueue_scripts', 'bebrand_el_assets', 200 );
+
+/**
+ * Lets an administrator add the site's own icons (SVG files) to the Media Library, where Elementor's icon element takes them
+ * from. WordPress refuses SVG files by default.
+ */
+function bebrand_el_svg_mime( $mimes ) {
+	if ( current_user_can( 'manage_options' ) ) {
+		$mimes['svg'] = 'image/svg+xml';
+	}
+	return $mimes;
+}
+add_filter( 'upload_mimes', 'bebrand_el_svg_mime' );
+
+function bebrand_el_svg_check( $data, $file, $filename, $mimes ) {
+	if ( current_user_can( 'manage_options' ) && 'svg' === strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) ) ) {
+		$data['ext']  = 'svg';
+		$data['type'] = 'image/svg+xml';
+	}
+	return $data;
+}
+add_filter( 'wp_check_filetype_and_ext', 'bebrand_el_svg_check', 10, 4 );

@@ -9,7 +9,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BEBRAND_VERSION', '1.2.0-226acd14' );
+define( 'BEBRAND_VERSION', '2.0.0-a1' );
 define( 'BEBRAND_LANDING', 'templates/landing.php' );
 define( 'BEBRAND_FONTS', 'https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Outfit:wght@400;500;600&display=swap' );
 
@@ -65,6 +65,7 @@ function bebrand_is_landing() {
 }
 
 require_once get_template_directory() . '/inc/site.php';
+require_once get_template_directory() . '/inc/el-site.php';
 
 add_action(
 	'wp_enqueue_scripts',
