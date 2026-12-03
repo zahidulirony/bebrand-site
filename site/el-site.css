@@ -489,4 +489,6 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 /* joins to WordPress and Elementor */
 :root{--b-pri:var(--brand-blue,#0F6FE6);--b-pri-d:var(--brand-blue-dark,#0B5CC4);--b-ink:var(--ink,#101418);--b-text:var(--body-text,#454E5B);--b-muted:var(--muted,#5B6472);--b-line:var(--line,#E7E9EE);--b-fill:var(--soft-grey,#F4F5F7)}
 .elementor [hidden]{display:none!important}
+.elementor .e-con.e-div-block-base{--width:auto;--position:static}
+.elementor .e-svg-base>svg{overflow:hidden!important;display:block}
 .elementor-location-header{position:sticky;top:0;z-index:30}
