@@ -736,6 +736,17 @@ var pickPlan=null;
   formSent(cf,function(){var h=$('#callDoneH');if(h&&asked)h.textContent=asked;$$('.slot',cf).forEach(function(s){s.classList.remove('on');s.setAttribute('aria-pressed','false')});pick={}});
 })();
 
+/* ---------- Cart ----------
+   The cart is WooCommerce's. The cart button in the menu goes to the cart page and shows how many items are in it. */
+(function(){
+  var home=(window.bbSite&&bbSite.home)||'/',btn=$('#cartBtn');
+  if(btn){btn.addEventListener('click',function(e){e.preventDefault();location.href=home+'cart/'});btn.removeAttribute('aria-haspopup')}
+  var n=$('.cart-n');if(!n||!window.fetch)return;
+  fetch(home+'wp-json/wc/store/v1/cart',{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(c){
+    var k=c&&c.items_count||0;n.textContent=k;n.hidden=!k;if(btn)btn.setAttribute('aria-label',k?'Cart, '+k+(k>1?' items':' item'):'Cart, empty');
+  }).catch(function(){});
+})();
+
 /* ---------- Pages ---------- */
 /* the menu marks the page that is open (an article marks Articles, a resource marks Resources) */
 $$('#nav a[href]').forEach(function(a){try{var u=new URL(a.href,location.href),p=u.pathname.replace(/\/$/,''),here=location.pathname.replace(/\/$/,'');if(u.origin===location.origin&&!u.hash&&p&&(here===p||here.indexOf(p+'/')===0))a.setAttribute('aria-current','page')}catch(e){}});

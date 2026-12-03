@@ -54,3 +54,25 @@ function bebrand_el_svg_check( $data, $file, $filename, $mimes ) {
 	return $data;
 }
 add_filter( 'wp_check_filetype_and_ext', 'bebrand_el_svg_check', 10, 4 );
+
+/**
+ * Store products are built with Elementor like the pages: each product's own page content is made in Elementor, and the
+ * single-product template shows it between the header and the footer.
+ */
+function bebrand_el_product_support() {
+	if ( post_type_exists( 'product' ) ) {
+		add_post_type_support( 'product', 'elementor' );
+	}
+}
+add_action( 'init', 'bebrand_el_product_support', 20 );
+add_filter(
+	'option_elementor_cpt_support',
+	function ( $types ) {
+		$types = is_array( $types ) ? $types : array( 'post', 'page' );
+		if ( ! in_array( 'product', $types, true ) ) {
+			$types[] = 'product';
+		}
+		return $types;
+	}
+);
+
