@@ -377,7 +377,7 @@ var PLANS={
 /* ---------- FAQ rows ---------- */
 var FAQ=$$('.fq').map(function(d){var q=$('summary',d),a=$('.fq-a',d);var qt=q?[].map.call(q.querySelectorAll('span,p'),function(x){return x.children.length?'':x.textContent.trim()}).filter(function(t){return t&&!/^\d+$/.test(t)})[0]:'';return [qt||'',a?a.textContent.trim():'']}).filter(function(f){return f[0]&&f[1]});
 /* the same questions and answers as structured data, built from the list above so the two never differ */
-(function(){if(!FAQ.length)return;var x=document.createElement('script');x.type='application/ld+json';x.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(function(f){return {'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}}})});document.head.appendChild(x)})();
+(function(){if(!FAQ.length||[].some.call(document.querySelectorAll('script[type="application/ld+json"]'),function(q){return /FAQPage/.test(q.textContent)}))return;var x=document.createElement('script');x.type='application/ld+json';x.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(function(f){return {'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}}})});document.head.appendChild(x)})();
 
 /* ---------- Reviews (placeholders until real client reviews, results and photos are supplied) ---------- */
 /* Reviews are still placeholders. s is the star rating out of 5: set it to what each client actually gave when the real reviews go in.
@@ -518,7 +518,7 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
    Dragging the window's edge or turning a phone reflows the page, and what was being read would slide away (the browser's own scroll
    anchoring gives up here, because the paddings follow the width). So the page notes what sits on a line a third of the way down the
    window (which block, and how far down that block the line falls) and, when the width changes, puts that spot back on the line. */
-var KEEP='.cap,.fq,.cmp tr,.pstep.on,.rvx,.ob-card,.ob-rail,.arch-copy,.proof,.sh,.arc-row,.ft-top,.ft-bar,section,.footer';
+var KEEP='.cap,.fq,.cmp .t-tr,.pstep.on,.rvx,.ob-card,.ob-rail,.arch-copy,.proof,.sh,.arc-row,.ft-top,.ft-bar,section,.footer';
 var keepAt=null,keepW=window.innerWidth,keepT=0,keepHold=0;
 function keepNote(){
   keepT=0;if(performance.now()<keepHold)return;   /* the width is still changing: the block already chosen stays the one */
