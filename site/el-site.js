@@ -737,6 +737,8 @@ var pickPlan=null;
 })();
 
 /* ---------- Pages ---------- */
+/* the menu marks the page that is open (an article marks Articles, a resource marks Resources) */
+$$('#nav a[href]').forEach(function(a){try{var u=new URL(a.href,location.href),p=u.pathname.replace(/\/$/,''),here=location.pathname.replace(/\/$/,'');if(u.origin===location.origin&&!u.hash&&p&&(here===p||here.indexOf(p+'/')===0))a.setAttribute('aria-current','page')}catch(e){}});
 /* the list of headings beside an article: shut on a narrow screen, and the heading being read is marked */
 if(window.matchMedia&&matchMedia('(max-width:1023px)').matches)$$('.pg-toc details[open]').forEach(function(d){d.removeAttribute('open')});
 (function(){

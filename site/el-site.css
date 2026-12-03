@@ -624,6 +624,7 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor #ob-svc-l > span{font-weight: 400; color: var(--muted); font-size: 13px;}
 .elementor .arch-copy h2 > em{font-style: normal; background-image: linear-gradient(90deg, rgb(15, 111, 230), rgb(47, 147, 245)); background-clip: text; color: transparent;}
 .elementor .ft-cta h2 > em{font-style: normal; background-clip: text; display: block; width: fit-content; background-image: linear-gradient(90deg, rgb(191, 224, 253), rgb(255, 255, 255)); color: transparent;}
+.elementor .rvc-chip > span > b{font-weight: 500;}
 .elementor .pg-prose.first p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
 .elementor .pg-prose.first p > strong > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
 .elementor .pg-prose.first p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
@@ -638,6 +639,7 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor .pg-fq-h p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
 .elementor .pg-acc p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
 .elementor .pg-ab-t > span{box-sizing: border-box; display: block; margin: 0px 0px 8px; font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 1.3; letter-spacing: 0px; color: rgba(255, 255, 255, 0.9);}
+.elementor .pg-ui.pg-ui-card > span > b{box-sizing: border-box; font-family: var(--font-heading); font-weight: 500; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em;}
 .elementor .pg-ui-rows span > i{box-sizing: border-box; display: block; width: 72px; height: 8px; border-radius: 4px; background: var(--b-line2);}
 .elementor .pg-ui-rows span > i{box-sizing: border-box; display: block; height: 8px; border-radius: 4px; background: var(--b-line2); width: 92px;}
 .elementor .pg-ui-rows span > i{box-sizing: border-box; display: block; height: 8px; border-radius: 4px; background: var(--b-line2); width: 48px;}
