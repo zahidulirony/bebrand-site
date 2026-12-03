@@ -25,6 +25,10 @@ function bebrand_el_assets() {
 	$js_v  = file_exists( $dir . 'el-site.js' ) ? (string) filemtime( $dir . 'el-site.js' ) : BEBRAND_VERSION;
 	wp_enqueue_style( 'bebrand-fonts', BEBRAND_FONTS, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 	wp_enqueue_style( 'bebrand-el', $base . 'el-site.css', array(), $css_v );
+	// "?bbplain=1" shows a signed-in editor the page as it is laid out before the script touches it (for checking the layout).
+	if ( isset( $_GET['bbplain'] ) && current_user_can( 'edit_pages' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		return;
+	}
 	wp_enqueue_script( 'bebrand-el', $base . 'el-site.js', array(), $js_v, true );
 	wp_localize_script( 'bebrand-el', 'bbSite', array( 'base' => $base, 'home' => home_url( '/' ) ) );
 }
