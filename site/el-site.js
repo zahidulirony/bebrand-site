@@ -762,13 +762,26 @@ if(window.matchMedia&&matchMedia('(max-width:1023px)').matches)$$('.pg-toc detai
   function on(){if(!tk)tk=requestAnimationFrame(upd)}
   window.addEventListener('scroll',on,{passive:true});window.addEventListener('resize',on);upd();
 })();
-/* the filter above the resources: the choices are buttons here (on the design they are radio fields) */
-$$('.pg-filter').forEach(function(f){
-  var lib=f.closest('.pg-lib'),ls=$$('[data-for]',f);if(!ls.length||!lib)return;
-  function pick(l){ls.forEach(function(x){var on=x===l;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});lib.setAttribute('data-rf',(l.getAttribute('data-for')||'').replace(/^pg-rf-/,''))}
-  ls.forEach(function(l){l.addEventListener('click',function(){pick(l)});l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(l)}})});
-  pick(ls[0]);
-});
+/* choices that were radio fields on the design (a filter, the picture to show): buttons here. The choice is written on <html>
+   as data-pick-<group>="<value>", which the stylesheet follows. */
+(function(){
+  var root=document.documentElement;
+  function split(id){var m=/^(.+)-([A-Za-z0-9]+)$/.exec(id||'');return m?[m[1],m[2]]:null}
+  function pick(l){
+    var g=split(l.getAttribute('data-for'));if(!g)return;
+    root.setAttribute('data-pick-'+g[0],g[1]);
+    $$('[data-for^="'+g[0]+'-"]').forEach(function(x){var p=split(x.getAttribute('data-for'));if(!p||p[0]!==g[0])return;var on=x===l;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});
+  }
+  var ls=$$('[data-for][role="button"]').filter(function(l){return !document.getElementById(l.getAttribute('data-for'))});
+  if(!ls.length)return;
+  ls.forEach(function(l){l.addEventListener('click',function(e){e.preventDefault();pick(l)});l.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(l)}})});
+  ls.filter(function(l){return l.hasAttribute('data-picked')}).forEach(pick);
+})();
+/* the bar with the price and the button stays at the foot of the screen once the main button has scrolled away */
+(function(){
+  var go=$('.pg-pdp-go'),bar=$('.pg-pdp-bar');if(!go||!bar||!window.IntersectionObserver)return;
+  new IntersectionObserver(function(en){var e=en[0];bar.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)}).observe(go);
+})();
 
 /* arriving with #section in the address */
 if(location.hash.length>1){var hid=location.hash.slice(1);if(hid==='call')openCall();else{var hel=document.getElementById(hid);if(hel)setTimeout(function(){hel.scrollIntoView({block:'start'})},60)}}

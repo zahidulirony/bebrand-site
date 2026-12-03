@@ -40,9 +40,9 @@
 .elementor .pg-check :is(li,.t-li)::before{content: counter(pgc); flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgb(255, 255, 255); font-family: var(--b-display); font-size: 14px; font-weight: 600; color: var(--b-pri-d);}
 .elementor .pg-links a:hover{color: var(--b-ink);}
 .elementor .pg-filter :is(label,.t-label):hover{border-color: var(--b-ink);}
-.elementor .pg-filter input:checked + :is(label,.t-label){background: var(--b-ink); border-color: var(--b-ink); color: rgb(255, 255, 255);}
-.elementor .pg-filter input:focus-visible + :is(label,.t-label){outline: 2px solid var(--b-ink); outline-offset: 3px;}
-.elementor .pg-lib:has(#pg-rf-res:checked) .pg-rc:not([data-who~="res"]),.elementor .pg-lib:has(#pg-rf-com:checked) .pg-rc:not([data-who~="com"]),.elementor .pg-lib:has(#pg-rf-firm:checked) .pg-rc:not([data-who~="firm"]){display: none;}
+.elementor .pg-filter :is(label,.t-label).on{background: var(--b-ink); border-color: var(--b-ink); color: rgb(255, 255, 255);}
+.elementor .pg-filter :is(label,.t-label):focus-visible{outline: 2px solid var(--b-ink); outline-offset: 3px;}
+[data-pick-pg-rf="res"] .elementor .pg-lib .pg-rc:not([data-who~="res"]),[data-pick-pg-rf="com"] .elementor .pg-lib .pg-rc:not([data-who~="com"]),[data-pick-pg-rf="firm"] .elementor .pg-lib .pg-rc:not([data-who~="firm"]){display: none;}
 .elementor .pg-rc:hover .pg-rc-img img{transform: translateY(-4px);}
 .elementor .pg-rc-b .pg-card-t a:hover{text-decoration: underline 1.5px; text-underline-offset: 4px;}
 .elementor .pg-btn-ic::after{content: ""; position: absolute; inset: -4px;}
@@ -54,17 +54,16 @@
 .elementor .pg-sxs-items :is(li,.t-li)::marker{color: var(--b-pri);}
 .elementor .pg-sxs-items .pg-in-ck :is(li,.t-li)::before{content: ""; position: absolute; left: 0px; top: 0.25em; width: 14px; height: 14px; border: 1.5px solid var(--b-pri); border-radius: 4px;}
 .elementor .pg-tips :is(li,.t-li)::before{content: ""; position: absolute; left: 16px; top: 16px; width: 18px; height: 18px; border-radius: 50%; background: var(--b-pri) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.6 10.4l2.9 2.9 5.9-6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;}
-.elementor .pg-store:has(#pg-sf-now:checked) .pg-pc:not([data-ready]),.elementor .pg-store:has(#pg-sf-social:checked) .pg-pc:not([data-cat="social"]),.elementor .pg-store:has(#pg-sf-content:checked) .pg-pc:not([data-cat="content"]),.elementor .pg-store:has(#pg-sf-video:checked) .pg-pc:not([data-cat="video"]),.elementor .pg-store:has(#pg-sf-design:checked) .pg-pc:not([data-cat="design"]),.elementor .pg-store:has(#pg-sf-leads:checked) .pg-pc:not([data-cat="leads"]),.elementor .pg-store:has(#pg-sf-web:checked) .pg-pc:not([data-cat="web"]),.elementor .pg-store:has(#pg-sf-ai:checked) .pg-pc:not([data-cat="ai"]),.elementor .pg-store:has(#pg-sf-cre:checked) .pg-pc:not([data-cat="cre"]){display: none;}
+[data-pick-pg-sf="now"] .elementor .pg-store .pg-pc:not([data-ready]),[data-pick-pg-sf="social"] .elementor .pg-store .pg-pc:not([data-cat="social"]),[data-pick-pg-sf="content"] .elementor .pg-store .pg-pc:not([data-cat="content"]),[data-pick-pg-sf="video"] .elementor .pg-store .pg-pc:not([data-cat="video"]),[data-pick-pg-sf="design"] .elementor .pg-store .pg-pc:not([data-cat="design"]),[data-pick-pg-sf="leads"] .elementor .pg-store .pg-pc:not([data-cat="leads"]),[data-pick-pg-sf="web"] .elementor .pg-store .pg-pc:not([data-cat="web"]),[data-pick-pg-sf="ai"] .elementor .pg-store .pg-pc:not([data-cat="ai"]),[data-pick-pg-sf="cre"] .elementor .pg-store .pg-pc:not([data-cat="cre"]){display: none;}
 .elementor .pg-pc:hover .pg-mk-f{transform: rotate(-2deg) translateY(-1.5%);}
 .elementor .pg-pc-t a:hover{text-decoration: underline 1.5px; text-underline-offset: 4px;}
 .elementor .pg-btn-o.in{border-color: var(--b-line2); background: var(--b-fill); color: var(--b-char);}
 .elementor .pg-btn-o.in:hover{border-color: var(--b-ink); background: var(--b-fill); color: var(--b-ink);}
 .elementor .pg-bd-t a:hover{color: var(--b-pri-d); text-decoration-color: currentcolor;}
-.elementor #pg-gal-1:checked ~ .pg-gal-stage .pg-gal-s:nth-child(1),.elementor #pg-gal-2:checked ~ .pg-gal-stage .pg-gal-s:nth-child(2),.elementor #pg-gal-3:checked ~ .pg-gal-stage .pg-gal-s:nth-child(3),.elementor #pg-gal-4:checked ~ .pg-gal-stage .pg-gal-s:nth-child(4),.elementor #pg-gal-5:checked ~ .pg-gal-stage .pg-gal-s:nth-child(5){opacity: 1; visibility: visible; transition: opacity 0.25s;}
+[data-pick-pg-gal="1"] .elementor .pg-gal-stage .pg-gal-s:nth-child(1),[data-pick-pg-gal="2"] .elementor .pg-gal-stage .pg-gal-s:nth-child(2),[data-pick-pg-gal="3"] .elementor .pg-gal-stage .pg-gal-s:nth-child(3),[data-pick-pg-gal="4"] .elementor .pg-gal-stage .pg-gal-s:nth-child(4),[data-pick-pg-gal="5"] .elementor .pg-gal-stage .pg-gal-s:nth-child(5){opacity: 1; visibility: visible; transition: opacity 0.25s;}
 .elementor .pg-gs-st :is(i,.t-i)::before{content: counter(gst); flex: 0 0 auto; display: grid; place-items: center; width: 7cqw; height: 7cqw; border-radius: 50%; background: var(--b-ck,var(--b-ink)); color: rgb(255, 255, 255); font-size: 3.2cqw;}
 .elementor .pg-gal-th :is(label,.t-label):hover{border-color: var(--b-line2);}
-.elementor #pg-gal-1:checked ~ .pg-gal-th :is(label,.t-label):nth-child(1),.elementor #pg-gal-2:checked ~ .pg-gal-th :is(label,.t-label):nth-child(2),.elementor #pg-gal-3:checked ~ .pg-gal-th :is(label,.t-label):nth-child(3),.elementor #pg-gal-4:checked ~ .pg-gal-th :is(label,.t-label):nth-child(4),.elementor #pg-gal-5:checked ~ .pg-gal-th :is(label,.t-label):nth-child(5){border-color: var(--b-ink);}
-.elementor #pg-gal-1:focus-visible ~ .pg-gal-th :is(label,.t-label):nth-child(1),.elementor #pg-gal-2:focus-visible ~ .pg-gal-th :is(label,.t-label):nth-child(2),.elementor #pg-gal-3:focus-visible ~ .pg-gal-th :is(label,.t-label):nth-child(3),.elementor #pg-gal-4:focus-visible ~ .pg-gal-th :is(label,.t-label):nth-child(4),.elementor #pg-gal-5:focus-visible ~ .pg-gal-th :is(label,.t-label):nth-child(5){outline: 2px solid var(--b-ink); outline-offset: 3px;}
+[data-pick-pg-gal="1"] .elementor .pg-gal-th :is(label,.t-label):nth-child(1),[data-pick-pg-gal="2"] .elementor .pg-gal-th :is(label,.t-label):nth-child(2),[data-pick-pg-gal="3"] .elementor .pg-gal-th :is(label,.t-label):nth-child(3),[data-pick-pg-gal="4"] .elementor .pg-gal-th :is(label,.t-label):nth-child(4),[data-pick-pg-gal="5"] .elementor .pg-gal-th :is(label,.t-label):nth-child(5){border-color: var(--b-ink);}
 .elementor .pg-acc details > :is(ul,.t-ul) :is(li,.t-li)::marker{color: var(--b-pri);}
 @media (max-width: 900px){.elementor .pg-pdp-bar.on{visibility: visible; opacity: 1; transform: none; transition: opacity 0.2s, transform 0.2s;}}
 @media (prefers-reduced-motion: reduce){.elementor .pg-pdp-bar.on{transition: none;}}
@@ -80,7 +79,7 @@
 .elementor .pg-rv-rate-in input:checked ~ :is(label,.t-label){color: var(--b-pri);}
 .elementor .pg-rv-rate-in:hover input:checked ~ :is(label,.t-label){color: var(--b-line2);}
 .elementor .pg-rv-rate-in:hover :is(label,.t-label):hover,.elementor .pg-rv-rate-in:hover :is(label,.t-label):hover ~ :is(label,.t-label){color: var(--b-pri);}
-.elementor .pg-rv-rate-in input:focus-visible + :is(label,.t-label){outline: 2px solid var(--b-ink); outline-offset: 1px;}
+.elementor .pg-rv-rate-in :is(label,.t-label):focus-visible{outline: 2px solid var(--b-ink); outline-offset: 1px;}
 .elementor .pg-rv-formbox:not([hidden]) ~ .pg-rv-empty{display: none;}
 .elementor .pg-ah .pg-crumb a:hover{color: rgb(255, 255, 255);}
 .elementor .pg-ah .pg-crumb :is(li,.t-li) + :is(li,.t-li)::before{color: rgba(255, 255, 255, 0.7);}
@@ -667,9 +666,7 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor form.e-form-base.form-state-success>.e-form-success-message-base.pane{display:grid}
 .elementor .call-dlg{position:fixed;inset:0;z-index:999;height:fit-content;box-shadow:0 0 0 100vmax rgba(16,24,40,.45)}
 .elementor .call-dlg[open]{display:block}
-.elementor .pg-lib[data-rf="res"] .pg-rc:not([data-who~="res"]),.elementor .pg-lib[data-rf="com"] .pg-rc:not([data-who~="com"]),.elementor .pg-lib[data-rf="firm"] .pg-rc:not([data-who~="firm"]){display:none}
-.elementor .pg-filter .t-label{cursor:pointer}
-.elementor .pg-filter .t-label.on{background:var(--b-ink);border-color:var(--b-ink);color:#fff}
+.elementor [data-for][role=button]{cursor:pointer}
 .elementor .e-svg-base>svg{overflow:hidden!important;display:block}
 .elementor .e-svg-base{min-width:0}
 .elementor-location-header{position:sticky;top:0;z-index:30}
