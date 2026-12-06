@@ -739,3 +739,6 @@ if(window.matchMedia&&matchMedia('(max-width:1023px)').matches)$$('.pg-toc detai
 /* arriving with #section in the address */
 if(location.hash.length>1){var hid=location.hash.slice(1);if(hid==='call')openCall();else{var hel=document.getElementById(hid);if(hel)setTimeout(function(){hel.scrollIntoView({block:'start'})},60)}}
 })();
+
+/* "Book a call" opens the Cal.com booking page in a new tab, also from any link that still points at #call */
+(function(){var CAL='https://cal.com/zahidulirony/30min';[].forEach.call(document.querySelectorAll('a[href$="#call"]'),function(a){a.href=CAL;a.target='_blank';a.rel='noopener'})})();
