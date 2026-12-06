@@ -629,18 +629,6 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor .pg-prose.first p > a:nth-of-type(1){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
 .elementor .pg-prose.first p > a:nth-of-type(2){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
 .elementor .pg-prose.first p > a:nth-of-type(3){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
-.elementor .pg-meta > span{box-sizing: border-box;}
-.elementor .pg-ap-txt p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
-.elementor .pg-card-k > span{box-sizing: border-box; font-style: normal; margin: 0px 1px; color: inherit;}
-.elementor .pg-card-t > a{box-sizing: border-box; color: var(--ink); text-decoration: none;}
-.elementor .pg-card-k > span{box-sizing: border-box; font-style: normal; margin: 0px 3px; color: var(--b-line2);}
-.elementor .pg-fq-h p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
-.elementor .pg-acc p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
-.elementor .pg-ab-t > span{box-sizing: border-box; display: block; margin: 0px 0px 8px; font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 1.3; letter-spacing: 0px; color: rgba(255, 255, 255, 0.9);}
-.elementor .pg-ui.pg-ui-card > span > b{box-sizing: border-box; font-family: var(--font-heading); font-weight: 500; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em;}
-.elementor .pg-ui-rows span > span{box-sizing: border-box; display: block; width: 72px; height: 8px; border-radius: 4px; background: var(--b-line2);}
-.elementor .pg-ui-rows span > span{box-sizing: border-box; display: block; height: 8px; border-radius: 4px; background: var(--b-line2); width: 92px;}
-.elementor .pg-ui-rows span > span{box-sizing: border-box; display: block; height: 8px; border-radius: 4px; background: var(--b-line2); width: 48px;}
 .elementor .pg-meta > a{box-sizing: border-box; color: var(--muted); text-underline-offset: 3px;}
 .elementor .pg-meta > span:nth-of-type(1){box-sizing: border-box;}
 .elementor .pg-meta > span:nth-of-type(2){box-sizing: border-box;}
@@ -648,30 +636,23 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor .pg-prose p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
 .elementor .pg-prose p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
 .elementor .pg-q p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-card-k > span{box-sizing: border-box; font-style: normal; margin: 0px 3px; color: var(--b-line2);}
 .elementor .pg-prose p > a:nth-of-type(1){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
 .elementor .pg-prose p > a:nth-of-type(2){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
-.elementor .pg-meta > span:nth-of-type(4){box-sizing: border-box;}
-.elementor .pg-sxs h3 > span{box-sizing: border-box; flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-blue); color: rgb(255, 255, 255); font-family: var(--font-body); font-size: 13px; font-weight: 600;}
-.elementor .pg-in-ck p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
-.elementor .pg-sxs-items p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
-.elementor .pg-res-facts p > a:nth-of-type(1){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
-.elementor .pg-res-facts p > a:nth-of-type(2){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
-.elementor .pg-lead > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-ap-txt p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-card-k > span{box-sizing: border-box; font-style: normal; margin: 0px 1px; color: inherit;}
+.elementor .pg-card-t > a{box-sizing: border-box; color: var(--ink); text-decoration: none;}
+.elementor .pg-fq-h p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-acc p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-ab-t > span{box-sizing: border-box; display: block; margin: 0px 0px 8px; font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 1.3; letter-spacing: 0px; color: rgba(255, 255, 255, 0.9);}
+.elementor .pg-ui.pg-ui-card > span > b{box-sizing: border-box; font-family: var(--font-heading); font-weight: 500; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em;}
+.elementor .pg-ui-rows span > span{box-sizing: border-box; display: block; width: 72px; height: 8px; border-radius: 4px; background: var(--b-line2);}
+.elementor .pg-ui-rows span > span{box-sizing: border-box; display: block; height: 8px; border-radius: 4px; background: var(--b-line2); width: 92px;}
+.elementor .pg-ui-rows span > span{box-sizing: border-box; display: block; height: 8px; border-radius: 4px; background: var(--b-line2); width: 48px;}
+.elementor .pg-meta > span{box-sizing: border-box;}
 .elementor .pg-mk-k > span{box-sizing: border-box; margin-left: 1.2cqw; font-style: normal; font-weight: 500; color: var(--muted);}
-.elementor .pg-pc-t > a{box-sizing: border-box; color: inherit; text-decoration: none;}
-.elementor .pg-pc-price > span{box-sizing: border-box; font-size: 0.86em; color: var(--muted);}
-.elementor .pg-bd-t p > a:nth-of-type(1){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
-.elementor .pg-bd-t p > a:nth-of-type(2){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
-.elementor .pg-bd-t p > a:nth-of-type(3){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
-.elementor .pg-bd-t p > a:nth-of-type(4){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
-.elementor .pg-bd-t p > a:nth-of-type(5){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
-.elementor .pg-bd-t p > a:nth-of-type(6){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
-.elementor .pg-bd-t p > a:nth-of-type(7){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
-.elementor .pg-bd-t p > a:nth-of-type(8){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
-.elementor .pg-prose.first.pg-store-how p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
-.elementor .pg-prose.first.pg-store-how p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
-.elementor .pg-bd-price > span > b{box-sizing: border-box; display: block; font-family: var(--font-heading); font-weight: 500; font-size: 24px; letter-spacing: -0.02em; color: var(--ink);}
 .elementor .pg-pdp-price > span{box-sizing: border-box; display: inline-flex; align-items: center; min-height: 32px; padding: 0px 12px; border-radius: 999px; background: var(--soft-grey); font-size: 13.5px; font-weight: 600; line-height: 1; color: var(--b-char); white-space: nowrap; font-family: var(--font-body);}
+.elementor .pg-pc-t > a{box-sizing: border-box; color: inherit; text-decoration: none;}
 .elementor .pg-gs-l > span > span:nth-of-type(1){box-sizing: border-box; display: block; padding: 2.3cqw 3.2cqw; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; font-size: 3.1cqw; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
 .elementor .pg-gs-l > span > span:nth-of-type(2){box-sizing: border-box; display: block; padding: 2.3cqw 3.2cqw; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; font-size: 3.1cqw; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
 .elementor .pg-gs-l > span > span:nth-of-type(3){box-sizing: border-box; display: block; padding: 2.3cqw 3.2cqw; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; font-size: 3.1cqw; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
@@ -692,10 +673,29 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor .pg-gs-st > span > span:nth-of-type(3){box-sizing: border-box; border-radius: 2cqw; background: rgba(255, 255, 255, 0.78); font-family: var(--font-body); font-style: normal; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; counter-increment: gst 1; display: flex; align-items: center; gap: 3cqw; padding: 3cqw 3.6cqw; font-size: 4cqw; font-weight: 500;}
 .elementor .pg-gs-chips > span > span:nth-of-type(3){box-sizing: border-box; padding: 3cqw 4.6cqw; border-radius: 999px; background: rgb(255, 255, 255); font-family: var(--font-heading); font-style: normal; font-weight: 500; font-size: 5.4cqw; line-height: 1;}
 .elementor .pg-gs-chips > span > span:nth-of-type(4){box-sizing: border-box; padding: 3cqw 4.6cqw; border-radius: 999px; background: rgb(255, 255, 255); font-family: var(--font-heading); font-style: normal; font-weight: 500; font-size: 5.4cqw; line-height: 1;}
+.elementor .pg-pc-price > span{box-sizing: border-box; font-size: 0.86em; color: var(--muted);}
 .elementor .pg-pdp-price > span:nth-of-type(1){box-sizing: border-box; font-size: 0.86em; color: var(--muted);}
 .elementor .pg-pdp-price > span:nth-of-type(2){box-sizing: border-box; display: inline-flex; align-items: center; min-height: 32px; padding: 0px 12px; border-radius: 999px; background: var(--soft-grey); font-size: 13.5px; font-weight: 600; line-height: 1; color: var(--b-char); white-space: nowrap; font-family: var(--font-body);}
 .elementor .pg-pdp-bar-t span > span{box-sizing: border-box;}
 @media (max-width:1024px){.elementor .pg-pdp-bar-t span > span{font-size: inherit;}}
+.elementor .pg-meta > span:nth-of-type(4){box-sizing: border-box;}
+.elementor .pg-sxs h3 > span{box-sizing: border-box; flex: 0 0 auto; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-blue); color: rgb(255, 255, 255); font-family: var(--font-body); font-size: 13px; font-weight: 600;}
+.elementor .pg-in-ck p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
+.elementor .pg-sxs-items p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
+.elementor .pg-res-facts p > a:nth-of-type(1){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-res-facts p > a:nth-of-type(2){box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-lead > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-bd-t p > a:nth-of-type(1){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(2){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(3){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(4){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(5){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(6){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(7){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-bd-t p > a:nth-of-type(8){box-sizing: border-box; color: var(--b-char); text-underline-offset: 3px; text-decoration-color: var(--b-line2);}
+.elementor .pg-prose.first.pg-store-how p > strong{box-sizing: border-box; font-weight: 600; color: var(--b-char);}
+.elementor .pg-prose.first.pg-store-how p > a{box-sizing: border-box; color: var(--brand-blue-dark); text-underline-offset: 3px;}
+.elementor .pg-bd-price > span > b{box-sizing: border-box; display: block; font-family: var(--font-heading); font-weight: 500; font-size: 24px; letter-spacing: -0.02em; color: var(--ink);}
 /* joins to WordPress and Elementor */
 :root{--b-pri:var(--brand-blue,#0F6FE6);--b-pri-d:var(--brand-blue-dark,#0B5CC4);--b-ink:var(--ink,#101418);--b-text:var(--body-text,#454E5B);--b-muted:var(--muted,#5B6472);--b-line:var(--line,#E7E9EE);--b-fill:var(--soft-grey,#F4F5F7)}
 .elementor [hidden]{display:none!important}
@@ -709,3 +709,6 @@ body.pv #home,body.pv #start,body.pv .closing{display: none;}
 .elementor .e-svg-base>svg{overflow:hidden!important;display:block}
 .elementor .e-svg-base{min-width:0}
 .elementor-location-header{position:sticky;top:0;z-index:30}
+/* footer WhatsApp button: an arrow button, so the plain row-link rules (.ft-rows a) step aside for it */
+.elementor .ft-rows a.ft-wa,.elementor .ft-rows a.ft-wa:hover{color:var(--b-bt)}
+@media (hover: none), (pointer: coarse){.elementor .ft-rows a.ft-wa{display:inline-flex;padding-block:0;margin-block:0}}
