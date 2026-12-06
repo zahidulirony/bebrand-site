@@ -373,7 +373,7 @@ var FAQ=$$('.fq').map(function(d){var q=$('summary',d),a=$('.fq-a',d);var qt=q?[
 (function(){if(!FAQ.length||[].some.call(document.querySelectorAll('script[type="application/ld+json"]'),function(q){return /FAQPage/.test(q.textContent)}))return;var x=document.createElement('script');x.type='application/ld+json';x.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(function(f){return {'@type':'Question',name:f[0],acceptedAnswer:{'@type':'Answer',text:f[1]}}})});document.head.appendChild(x)})();
 
 /* ---------- Reviews: a carousel (see "Reviews" in the stylesheet) ---------- */
-/* SAMPLE REVIEWS. These words show the kind of review each slot is for; the page labels every one of them "Sample". When real client
+/* SAMPLE REVIEWS. These words show the kind of review each slot is for; the line under the dots says they are samples. When real client
    reviews come in, put each client's own words in q, their name in n and their role in r, set s to the stars they actually gave, and
    delete sample:true. When no review is a sample any more, the "Sample reviews" line under the dots goes by itself. c is the card's colour. */
 function rvStars(n){var o='';for(var k=1;k<=5;k++)o+='<svg'+(k>n?' class="off"':'')+' aria-hidden="true"><use href="#i-star"/></svg>';return o}
@@ -498,7 +498,8 @@ window.addEventListener('resize',function(){var w=window.innerWidth;if(w===keepW
 function closeMenu(){if(!menu||!menuBtn)return;menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open menu');setTop()}
 if(menu&&menuBtn)menuBtn.addEventListener('click',function(){var open=menu.hidden;lastY=window.scrollY;menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');setTop()});
 
-/* One page: links scroll to their section. "#call" opens the booking dialog; any other in-page link closes it first. */
+/* One page: links scroll to their section. "#call" opens the booking dialog (no link points there now: "Book a call" goes to
+   Cal.com); any other in-page link closes it first. */
 /* The booking window. It is a block, not a <dialog> (Elementor has no dialog element), so opening, closing, Escape and keeping
    the keyboard inside it are done here. */
 var callDlg=$('#callDlg'),callBack=null;
